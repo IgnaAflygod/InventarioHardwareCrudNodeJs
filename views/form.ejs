@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Equipo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+    <h2>
+        <%= equipo ? 'Editar Equipo' : 'Nuevo Equipo' %>
+    </h2>
+
+    <form action="<%= equipo ? '/equipos/actualizar/' + equipo.id : '/equipos/guardar' %>"
+          method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Tipo de Equipo
+            </label>
+
+            <input
+                type="text"
+                name="tipo_equipo"
+                class="form-control"
+                value="<%= equipo ? equipo.tipo_equipo : '' %>"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Marca
+            </label>
+
+            <input
+                type="text"
+                name="marca"
+                class="form-control"
+                value="<%= equipo ? equipo.marca : '' %>"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Número de Serie
+            </label>
+
+            <input
+                type="text"
+                name="numero_serie"
+                class="form-control"
+                value="<%= equipo ? equipo.numero_serie : '' %>"
+                required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Estado Operativo
+            </label>
+
+            <input
+                type="text"
+                name="estado_operativo"
+                class="form-control"
+                value="<%= equipo ? equipo.estado_operativo : '' %>"
+                required>
+
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Guardar
+        </button>
+
+        <a href="/equipos" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </form>
+
+</body>
+</html>
